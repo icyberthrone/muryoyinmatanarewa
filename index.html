@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muryoyin Matan Arewa - Voices of Northern Women</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #FF49A3;
+            --accent: #4ECDC4;
+            --light: #F8F9FA;
+            --dark: #1A1A2E;
+            --text: #444444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+        
+        .btn:hover {
+            background-color:transparent;
+            transform: translateY(-2px);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 5px;
+            transition: 0.9s ease;
+        }
+          .fade-out {
+          opacity: 0;
+            }
+
+        .fade-in {
+          opacity: 1;
+        }
+
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            padding: 0 15px 0;
+            cursor: pointer;
+        }
+
+        .donate-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg,rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Programs Section */
+        .programs {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-content {
+            padding: 20px;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Impact Section */
+        .impact {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Stories Section */
+        .stories {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .story-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .story-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .story-content {
+            padding: 20px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                padding: 20px;
+                transition: 0.4s;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text" id="logo">Muryoyin Matan Arewa</div>
+            </div>
+            
+            <div class="mobile-menu-btn">☰</div>
+            
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="About.html">About Us</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="get involed.html">Get Involved</a></li>
+                <li><a href="contact us.html">Contact</a></li>
+                <li><a href="donate.html" class="donate-btn" style="color: white;">Donate</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Empowering Women and Children Across Northern Nigeria</h1>
+            <p>Muryoyin Matan Arewa is a women-led initiative dedicated to empowering and protecting women and girls, married and unmarried, young and elderly, widowed and vulnerable across Northern Nigeria.</p>
+            <div class="hero-buttons">
+                
+                <a href="#programs" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://cdn-imddh.nitrocdn.com/BgpVdYdrOyYzGZDHCldtezOehOYupTPa/assets/images/optimized/rev-f05fc79/www.technoserve.org/wp-content/uploads/2019/11/IMG_7341.JPG-1024x858.jpg');"></div>
+                    <div class="program-content">
+                        <h3>Women’s Empowerment & Entrepreneurship</h3>
+                        <p>Business clinics and cooperatives support    <br>
+                        Access to financial literacy and savings groups
+                        </p>
+                        <a href="programs.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://salesianmissions.org/wp-content/uploads/2021/06/SM_Nigeria_06-29-21-1300x975-1.jpg');"></div>
+                    <div class="program-content">
+                        <h3>Vocational Skills Training</h3>
+                        <p>Tailoring, soap making, catering, digital literacy
+                        <br> Linkage with markets and mentorship
+                            </p>
+                        <a href="programs.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.LVtkDNOfKTO-j7m6WJJ6-gHaD4?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+                    <div class="program-content">
+                        <h3>Gender-Based Violence Response</h3>
+                        <p>Counseling and safe referrals
+                        <br>  Legal aid and survivor support services
+                        </p>
+                        <a href="programs.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+
+                 <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://globalhealth.stanford.edu/wp-content/uploads/2024/03/IMG_7038-1024x768.jpeg');"></div>
+                    <div class="program-content">
+                        <h3>Community Awareness Campaigns</h3>
+                        <p>Dialogue sessions with community and religious leaders
+-                     <br>  Media and school-based outreach
+
+                        </p>
+                        <a href="programs.html" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <div class="container">
+            <h2 class="section-title">Our Impact</h2>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-text">Women Empowered</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-text">Women and girls trained or supported in one year</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-text">Women launched into income-generating activities</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-text">Years of Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+     <!--
+    <section class="stories">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="story-content">
+                        <h3>Aisha's Journey to Entrepreneurship</h3>
+                        <p>With our microloan program, Aisha started a small tailoring business that now employs 5 other women in her community.</p>
+                        <a href="#">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="story-content">
+                        <h3>Fatima's Education Fund</h3>
+                        <p>Fatima became the first girl from her village to attend university thanks to our education scholarship program.</p>
+                        <a href="#">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="story-content">
+                        <h3>Community Health Workers</h3>
+                        <p>How our training program created a network of community health workers serving remote villages.</p>
+                        <a href="#">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Join Us in Making a Difference</h2>
+            <p>Your support can help transform the lives of women and children across Northern Nigeria. Together, we can build stronger, healthier communities.</p>
+            <a href="donate.html" class="btn">Donate Now</a>
+            <a href="get involed.html" class="btn btn-outline">Volunteer</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Muryoyin Matan Arewa</h3>
+                    <p>Voices of Northern Women working to create sustainable change through education, healthcare, and economic empowerment.</p>
+                    <div class="social-links">
+                       <a href="#"><i class="fa-brands fa-facebook-f"></i> </a>
+                        <a href="https://www.instagram.com/muryoyinmatanarewa?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="get involed.html">Get Involved</a></li>
+                        <li><a href="contact us.html">Contact Us</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li>Muryoyin Matan Arewa, Katsina, Nigeria</li>
+                        <li>+234 801 456 7890</li>
+                        <li>info@muryoyinmatanarewa.org</li>
+                    </ul>
+                </div>
+                
+                
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Muryoyin Matan Arewa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+         const logo = document.getElementById("logo");
+        const texts = ["Muryoyin Matan Arewa", "Voice of the Northern Women"]; // Add more texts if you want
+        let index = 0;
+
+        setInterval(() => {
+        logo.classList.add("fade-out");
+
+            setTimeout(() => {
+      index = (index + 1) % texts.length; // cycle texts
+      logo.textContent = texts[index];
+      logo.classList.remove("fade-out");
+      logo.classList.add("fade-in");
+
+      setTimeout(() => logo.classList.remove("fade-in"), 500);
+        }, 500);
+
+      }, 3000); 
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

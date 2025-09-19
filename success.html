@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - Muryoyin Matan Arewa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .thankyou-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #8A2BE2;
+    }
+    p {
+      margin-top: 1rem;
+    }
+    .ref {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #333;
+    }
+    a {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 1.5rem;
+      background: #8A2BE2;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    a:hover {
+      background: #FF49A3;
+    }
+  </style>
+</head>
+<body>
+  <div class="thankyou-box">
+    <h1>🎉 Thank You!</h1>
+    <p>Your donation was successful.</p>
+    <p class="ref">Reference: <span id="ref"></span></p>
+    <a href="index.html">Back to Home</a>
+  </div>
+
+  <script>
+    // Get reference from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get('ref');
+    if(ref){
+      document.getElementById('ref').textContent = ref;
+    }
+  </script>
+</body>
+</html>

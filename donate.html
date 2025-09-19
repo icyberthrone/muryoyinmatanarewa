@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Muryoyin Matan Arewa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #8A2BE2;
+      --secondary: #FF49A3;
+      --light: #f9f9f9;
+      --dark: #1A1A2E;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+    .nav-menu li {
+      margin-left: 25px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+    .donate-btn {
+      background: var(--secondary);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      color: #fff;
+      padding: 5rem 1rem;
+      background: linear-gradient(135deg, rgba(138,43,226,0.9), rgba(255,73,163,0.8));
+      margin-top: 80px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* Donation Section */
+    .donation-section {
+      background: #fff;
+      padding: 3rem 1rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    /* Amount Buttons */
+    .donation-amounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .amount-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 1rem;
+      background: #f0f0f0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .amount-btn:hover,
+    .amount-btn.active {
+      border-color: var(--primary);
+      background: rgba(176, 107, 241, 0.1);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: var(--secondary);
+    }
+
+    /* Payment Methods */
+    .payment-methods {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .method-card {
+      flex: 1;
+      min-width: 150px;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .method-card img,
+    .method-card i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+    .method-card span {
+      font-weight: 600;
+      display: block;
+    }
+    .method-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .method-card.active {
+      border-color: var(--primary);
+      background: rgba(138,43,226,0.1);
+    }
+
+    #paystack-fields,
+    #bank-details {
+      display: none;
+      margin-top: 1rem;
+    }
+
+    #bank-details {
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      background: rgba(0,0,0,0.03);
+    }
+    .small-btn {
+      padding: 0.4rem 0.8rem;
+      margin-left: 0.5rem;
+      font-size: 0.8rem;
+      width: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 3rem 0 1rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #4ECDC4;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    .footer-links a:hover {
+      color: #fff;
+    }
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      color: #fff;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-menu {
+        flex-direction: column;
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding: 20px;
+        transition: 0.4s;
+        border-radius: 0 0 20px 20px;
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .nav-menu li {
+        margin: 15px 0;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">Muryoyin Matan Arewa</div>
+      <div class="mobile-menu-btn">☰</div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="donate-btn">Donate</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Support Our Mission</h1>
+      <p>Your donation empowers women and children to build brighter futures.</p>
+    </div>
+  </section>
+
+  <!-- Donation Form -->
+  <section class="donation-section">
+    <div class="container">
+      <h2 class="section-title">Make a Donation</h2>
+
+      <form id="donation-form">
+        <label>Choose an amount:</label>
+        <div class="donation-amounts">
+          <button type="button" class="amount-btn" data-amount="10000">₦10,000</button>
+          <button type="button" class="amount-btn" data-amount="50000">₦50,000</button>
+          <button type="button" class="amount-btn" data-amount="100000">₦100,000</button>
+          <button type="button" class="amount-btn" data-amount="other">Other</button>
+        </div>
+        <input type="number" id="custom-amount" placeholder="Enter custom amount" style="display:none;">
+
+        <label>Select Payment Method:</label>
+        <div class="payment-methods">
+          <div class="method-card" data-method="paystack">
+            <img src="Paystack-removebg-preview.png" alt="Paystack" style="height:32px;">
+            <span>Paystack</span>
+          </div>
+          <div class="method-card" data-method="bank">
+            <i class="fa-solid fa-landmark"></i>
+            <span>Bank Transfer</span>
+          </div>
+        </div>
+
+        <!-- Paystack -->
+        <div id="paystack-fields">
+          <label for="email">Your Email:</label>
+          <input type="email" id="email" placeholder="Enter your email">
+          <button type="submit" class="btn">Donate Now</button>
+        </div>
+
+        <!-- Bank Transfer -->
+        <div id="bank-details">
+          <h3>Bank Transfer Details</h3>
+          <p><strong>Account Name:</strong> Muryoyin Matan Arewa</p>
+          <p>
+            <strong>Account Number:</strong>
+            <span id="account-number">0123456789</span>
+            <button type="button" id="copy-btn" class="btn small-btn">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </p>
+          <p><strong>Bank:</strong> First Bank of Nigeria</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Muryoyin Matan Arewa</h3>
+          <p>Voices of Northern Women working to create sustainable change through education, healthcare, and economic empowerment.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/muryoyinmatanarewa"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul class="footer-links">
+            <li>Katsina, Nigeria</li>
+            <li>+234 801 456 7890</li>
+            <li>info@muryoyinmatanarewa.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Muryoyin Matan Arewa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Paystack Script -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    const amountBtns = document.querySelectorAll('.amount-btn');
+    const customInput = document.getElementById('custom-amount');
+    const donationForm = document.getElementById('donation-form');
+    const bankDetails = document.getElementById('bank-details');
+    const paystackFields = document.getElementById('paystack-fields');
+    const methodCards = document.querySelectorAll('.method-card');
+
+    let selectedAmount = 0;
+    let selectedMethod = "";
+
+    // Toggle mobile menu
+    mobileMenuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+    document.addEventListener('click', (e) => {
+      if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        navMenu.classList.remove('active');
+      }
+    });
+
+    // Amount selection
+    amountBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.amount === "other") {
+          customInput.style.display = "block";
+          customInput.focus();
+          selectedAmount = 0;
+        } else {
+          customInput.style.display = "none";
+          customInput.value = "";
+          selectedAmount = parseInt(btn.dataset.amount, 10);
+        }
+      });
+    });
+
+    // Method selection
+    methodCards.forEach(card => {
+      card.addEventListener('click', () => {
+        methodCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        selectedMethod = card.dataset.method;
+
+        paystackFields.style.display = "none";
+        bankDetails.style.display = "none";
+
+        if (selectedMethod === "paystack") {
+          paystackFields.style.display = "block";
+        } else if (selectedMethod === "bank") {
+          bankDetails.style.display = "block";
+        }
+      });
+    });
+
+    // Copy account number
+    const copyBtn = document.getElementById("copy-btn");
+    const accountNumber = document.getElementById("account-number");
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(accountNumber.textContent).then(() => {
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+        }, 2000);
+      });
+    });
+
+    // Handle donation form
+    donationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let amount = selectedAmount || parseInt(customInput.value, 10);
+
+      if (!amount || amount <= 0) {
+        alert("Please enter a valid donation amount.");
+        return;
+      }
+
+      if (selectedMethod === "paystack") {
+        const email = document.getElementById("email").value;
+        if (!email) {
+          alert("Please enter your email.");
+          return;
+        }
+        let handler = PaystackPop.setup({
+          key: 'pk_test_your_public_key_here', // Replace with your Paystack key
+          email: email,
+          amount: amount * 100,
+          currency: "NGN",
+          callback: function(response){
+            window.location.href = "success.html?ref=" + response.reference;
+          },
+          onClose: function(){
+            alert('Transaction was not completed.');
+          }
+        });
+        handler.openIframe();
+      } else if (selectedMethod === "bank") {
+        alert("Please complete your transfer using the bank details shown.");
+      } else {
+        alert("Please select a payment method.");
+      }
+    });
+  </script>
+</body>
+</html>

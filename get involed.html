@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved - Muryoyin Matan Arewa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #FF49A3;
+            --accent: #4ECDC4;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            margin: 10px 10px 10px 0;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+       
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .donate-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 0 4rem 0;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb li {
+            margin: 0 0.5rem;
+        }
+
+        .breadcrumb li:after {
+            content: "/";
+            margin-left: 1rem;
+        }
+
+        .breadcrumb li:last-child:after {
+            content: "";
+            margin-left: 0;
+        }
+
+        /* Intro Section */
+        .intro {
+            background-color: white;
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Ways to Get Involved */
+        .involvement-options {
+            background-color: var(--light);
+        }
+
+        .options-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .option-image {
+            height: 200px;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .option-content {
+            padding: 1.5rem;
+        }
+
+        .option-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Volunteer Form */
+        .volunteer-form {
+            background-color: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Donation Section */
+        .donation-options {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.05) 0%, rgba(255, 73, 163, 0.05) 100%);
+        }
+
+        .donation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .donation-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .donation-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .donation-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .donation-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .donation-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .donation-features li i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        /* Impact Stories */
+        .impact-stories {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .story-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        /* Partners Section */
+        .partners {
+            background-color: white;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .partner-logo {
+            background-color: var(--light);
+            height: 120px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-5px);
+        }
+
+        .partner-logo i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: var(--light);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            margin-bottom: 0;
+        }
+
+        .faq-answer {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .option-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container{
+                padding: 20px 15px 20px 15px;
+                top: 70px;
+             }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                padding: 20px;
+                transition: 0.4s;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .options-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+          <div class="logo">
+            <div class="logo-text">Muryoyin Matan Arewa</div>
+          </div>
+          <div class="mobile-menu-btn">☰</div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About Us</a></li>
+            <li><a href="programs.html" class="active">Programs</a></li> 
+            <li><a href="get involed.html">Get Involved</a></li>
+            <li><a href="contact us.html">Contact</a></li>
+            <li><a href="donate.html" class="donate-btn" style="color: white;">Donate</a></li>
+          </ul>
+        </div>
+      </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get Involved</h1>
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li>Get Involved</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <div class="container">
+            <div class="intro-content">
+                <h2>Join Our Movement</h2>
+                <p>Every action, no matter how small, contributes to creating a world where all women can thrive. Discover how you can make a difference through volunteering, donating, or supporting our mission in other meaningful ways.</p>
+                <a href="#options" class="btn btn-primary">Explore Opportunities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ways to Get Involved -->
+    <section id="options" class="involvement-options">
+        <div class="container">
+            <h2 class="text-center">Ways to Get Involved</h2>
+            <p class="text-center">Choose how you'd like to support our mission to empower women and girls</p>
+            
+            <div class="options-tabs">
+                <button class="tab-btn active" data-tab="volunteer">Volunteer</button>
+                <button class="tab-btn" data-tab="donate">Donate</button>
+                <!--
+                <button class="tab-btn" data-tab="partner">Partner With Us</button>
+                <button class="tab-btn" data-tab="advocate">Advocate</button>
+                -->
+            </div>
+            
+            <!-- Volunteer Tab -->
+            <div class="tab-content active" id="volunteer">
+                <div class="option-grid">
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="option-content">
+                            <h3>Mentorship Program</h3>
+                            <p>Share your expertise and guide women in their personal and professional development journeys. Commit to 4 hours per month for at least 6 months.</p>
+                            <div class="option-actions">
+                                
+                                <a href="#volunteer-form" class="btn btn-secondary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="option-content">
+                            <h3>Skills-Based Volunteering</h3>
+                            <p>Offer your professional skills in areas like marketing, web development, legal services, or accounting to support our operations and programs.</p>
+                            <div class="option-actions">
+                                
+                                <a href="#volunteer-form" class="btn btn-secondary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="option-content">
+                            <h3>Event Support</h3>
+                            <p>Help us organize and run workshops, fundraisers, and community events. Perfect for those with flexible availability.</p>
+                            <div class="option-actions">
+                               
+                                <a href="#volunteer-form" class="btn btn-secondary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donate Tab -->
+            <div class="tab-content" id="donate">
+                <div class="option-grid">
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="option-content">
+                            <h3>One-Time Donation</h3>
+                            <p>Make an immediate impact with a single donation. Every dollar helps us provide resources and support to women in need.</p>
+                            <div class="option-actions">
+                                <a href="#donate-now" class="btn btn-primary">Donate Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="option-content">
+                            <h3>Monthly Giving</h3>
+                            <p>Join our sustainer circle with a recurring monthly donation. Provide consistent support that helps us plan for the future.</p>
+                            <div class="option-actions">
+                                <a href="#donate-now" class="btn btn-primary">Become a Monthly Donor</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 
+                    <div class="option-card">
+                        <div class="option-image">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                       
+                        <div class="option-content">
+                            <h3>Corporate Matching</h3>
+                            <p>Double your impact! Many companies match employee donations to nonprofit organizations. Check if your employer offers matching gifts.</p>
+                            <div class="option-actions">
+                                <a href="#" class="btn btn-primary">Learn More</a>
+                            </div>
+                        </div>
+                        -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional tabs would go here -->
+        </div>
+    </section>
+
+    <!-- Volunteer Form -->
+    <section id="volunteer-form" class="volunteer-form">
+        <div class="container">
+            <h2 class="text-center">Volunteer Application</h2>
+            <p class="text-center">Ready to make a difference? Complete the form below to start your volunteer journey with us.</p>
+            
+            <form class="contact-form"
+      action="https://formspree.io/f/xjkenklv"
+      method="POST">
+    <div class="form-grid">
+        <div>
+            <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control">
+            </div>
+        </div>
+        <div>
+            <div class="form-group">
+                <label class="form-label" for="interest">Area of Interest</label>
+                <select id="interest" name="interest" class="form-control" required>
+                    <option value="">Select an option</option>
+                    <option value="mentorship">Mentorship Program</option>
+                    <option value="skills-based">Skills-Based Volunteering</option>
+                    <option value="events">Event Support</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="availability">Availability</label>
+                <select id="availability" name="availability" class="form-control" required>
+                    <option value="">Select an option</option>
+                    <option value="weekdays">Weekdays</option>
+                    <option value="weekends">Weekends</option>
+                    <option value="evenings">Evenings</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="skills">Skills & Experience</label>
+                <textarea id="skills" name="skills" class="form-control" placeholder="Tell us about your skills, experience, and why you want to volunteer with us"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </div>
+</form>
+
+        </div>
+    </section>
+
+    <!-- Donation Options -->
+    <section id="donate-now" class="donation-options">
+        <div class="container">
+            <h2 class="text-center">Make a Donation</h2>
+            <p class="text-center">Your financial support directly impacts our ability to empower women and girls through our programs</p>
+            
+            <div class="donation-cards">
+                <div class="donation-card">
+                    <h3>Education Supporter</h3>
+                    <div class="donation-amount">$50</div>
+                    <p>Provides educational materials for one woman</p>
+                    <ul class="donation-features">
+                        <li><i class="fas fa-check"></i> Supports one participant</li>
+                        <li><i class="fas fa-check"></i> Provides learning materials</li>
+                        <li><i class="fas fa-check"></i> Digital certificate</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Donate Now</a>
+                </div>
+                <div class="donation-card">
+                    <h3>Empowerment Champion</h3>
+                    <div class="donation-amount">$100</div>
+                    <p>Sponsors a woman's participation in a workshop</p>
+                    <ul class="donation-features">
+                        <li><i class="fas fa-check"></i> Full workshop sponsorship</li>
+                        <li><i class="fas fa-check"></i> Materials and resources</li>
+                        <li><i class="fas fa-check"></i> Recognition in newsletter</li>
+                    </ul>
+                    <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                </div>
+                <div class="donation-card">
+                    <h3>Transformational Partner</h3>
+                    <div class="donation-amount">$250</div>
+                    <p>Funds an entire training program for one woman</p>
+                    <ul class="donation-features">
+                        <li><i class="fas fa-check"></i> Complete program funding</li>
+                        <li><i class="fas fa-check"></i> Mentorship support</li>
+                        <li><i class="fas fa-check"></i> Personal impact report</li>
+                    </ul>
+                    <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                </div>
+                <div class="donation-card">
+                    <h3>Custom Amount</h3>
+                    <div class="donation-amount">Any</div>
+                    <p>Make a donation in any amount that works for you</p>
+                    <ul class="donation-features">
+                        <li><i class="fas fa-check"></i> Every dollar makes a difference</li>
+                        <li><i class="fas fa-check"></i> One-time or recurring</li>
+                        <li><i class="fas fa-check"></i> Tax deductible</li>
+                    </ul>
+                    <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stories -->
+     <!--
+    <section class="impact-stories">
+        <div class="container">
+            <h2 class="text-center">The Difference You Make</h2>
+            <p class="text-center">See how your support transforms lives and communities</p>
+            
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Maria's Story</h3>
+                    <p>"Thanks to the mentorship program, I gained the confidence to start my own business. My volunteer mentor provided guidance every step of the way."</p>
+                </div>
+                <div class="story-card">
+                    <div class="story-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Amara's Journey</h3>
+                    <p>"The scholarship I received allowed me to complete my education in technology. I'm now working as a software developer and mentoring other young women."</p>
+                </div>
+                <div class="story-card">
+                    <div class="story-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Community Impact</h3>
+                    <p>"Our corporate partnership with Muryoyin Matan Arewa has been incredibly rewarding. Our employees love volunteering, and we've seen real impact in our community."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- Partners Section -->
+     <!--
+    <section class="partners">
+        <div class="container">
+            <h2 class="text-center">Our Corporate Partners</h2>
+            <p class="text-center">We're grateful to these organizations for their generous support</p>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-school"></i>
+                </div>
+            </div>
+           
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="#" class="btn btn-accent">Become a Corporate Partner</a>
+            </div>
+        </div>
+    </section>
+ -->
+    <!-- FAQ Section -->
+     <!--
+    <section class="faq">
+        <div class="container">
+            <h2 class="text-center">Frequently Asked Questions</h2>
+            <p class="text-center">Find answers to common questions about getting involved</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How much time do I need to volunteer?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>It depends on the opportunity. Some roles require just a few hours per month, while others might require a more significant commitment. We have options to fit various schedules and availability.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Are donations tax-deductible?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, Muryoyin Matan Arewa is a registered 501(c)(3) nonprofit organization, and all donations are tax-deductible to the extent allowed by law. You will receive a receipt for your records.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I volunteer remotely?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer both in-person and remote volunteering opportunities. Skills-based volunteering, mentorship, and certain administrative tasks can often be done remotely.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How can my company get involved?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Companies can support us through financial donations, employee volunteering, matching gift programs, event sponsorships, and cause-related marketing partnerships. Contact us to discuss options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Make a Difference?</h2>
+            <p>Join our community of supporters working to create a more equitable world for women and girls.</p>
+            <div class="text-center">
+                <a href="#volunteer-form" class="btn btn-primary">Volunteer Today</a>
+                <a href="#donate-now" class="btn btn-secondary">Make a Donation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Muryoyin Matan Arewa</h3>
+                    <p>Voices of Northern Women working to create sustainable change through education, healthcare, and economic empowerment.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/muryoyinmatanarewa?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="About.html">About Us</a></p>
+                    <p><a href="programs.html">Programs</a></p>
+                    <p><a href="contact us.html">Contact</a></p>
+                    <p><a href="donate.html" class="donate-btn" style="color: white;">Donate</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Muryoyin Matan Arewa, Katsina, Nigeria</p>
+                    <p><i class="fas fa-phone"></i> +234 (801) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@Muryoyin Matan Arewa.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Muryoyin Matan Arewa Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+              const navMenu = document.querySelector('.nav-menu');
+                  mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+    });
+
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // FAQ accordion
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    answer.classList.toggle('active');
+                    
+                    const icon = question.querySelector('i');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

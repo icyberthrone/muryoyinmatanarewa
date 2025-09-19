@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Programs - Muryoyin Matan Arewa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+      :root {
+            --primary: #8A2BE2;
+            --secondary: #FF49A3;
+            --accent: #4ECDC4;
+            --light: #F8F9FA;
+            --dark: #1A1A2E;
+            --text: #444444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        .container{
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+         .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+        
+        .btn:hover {
+            background-color:transparent;
+            transform: translateY(-2px);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+         .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+          .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 15px auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+          .fade-out {
+          opacity: 0;
+            }
+
+        .fade-in {
+          opacity: 1;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .donate-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+         /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg,rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+         /* Programs Section */
+        .programs {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-content {
+            padding: 20px;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+          /* Impact Section */
+        .impact {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+         /* Programs Section */
+        .programs {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .program-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-content {
+            padding: 20px;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+         /* Stories Section */
+        .stories {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .story-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .story-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .story-content {
+            padding: 20px;
+        }
+
+         /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-image {
+            height: 250px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .member-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--light);
+            color: var(--primary);
+            margin: 0 0.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+            /* Responsive Styles */
+        @media (max-width: 768px) {
+           
+             .header-container{
+                padding: 20px 15px 20px 15px;
+                top: 70px;
+             }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                padding: 20px;
+                transition: 0.4s;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .footer-grid{
+              margin-bottom: 300px;
+            }
+        }
+  </style>
+  <!-- reuse your main stylesheet -->
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">
+        <div class="logo-text">Muryoyin Matan Arewa</div>
+      </div>
+      <div class="mobile-menu-btn">☰</div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="programs.html" class="active">Programs</a></li> 
+        <li><a href="get involed.html">Get Involved</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="donate-btn" style="color: white;">Donate</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+<section class="hero" style="background: linear-gradient(135deg,rgba(138, 43, 226, 0.9) 0%, rgba(255, 73, 163, 0.8) 100%);">
+  <div class="container hero-content">
+    <h1>Our Programs</h1>
+    <p>Empowering women and children through education, healthcare, and economic initiatives.</p>
+  </div>
+</section>
+
+<!-- Featured Program -->
+<section class="impact" style="background:#f9f9f9; padding:60px 20px;">
+  <div class="container">
+    <h2 class="section-title">Featured Program</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:40px; align-items:center;">
+      <div>
+        <img src="https://cdn-imddh.nitrocdn.com/BgpVdYdrOyYzGZDHCldtezOehOYupTPa/assets/images/optimized/rev-f05fc79/www.technoserve.org/wp-content/uploads/2019/11/IMG_7341.JPG-1024x858.jpg" 
+             alt="Featured Program" 
+             style="width:100%; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+      </div>
+      <div>
+        <h3> Women’s Empowerment & Entrepreneurship</h3>
+        <p>We are powerful drivers of change in communities. When women are given the tools, resources, and opportunities to build businesses,
+           they not only create sustainable livelihoods for themselves but also uplift their families and inspire others. Entrepreneurship enables women to turn their ideas into solutions,
+            fostering independence, innovation, and leadership. Empowered women strengthen economies, break barriers, and pave the way for a brighter future where every woman’s voice and potential are valued.</p>
+        <a href="get involed.html" class="btn">Support This Program</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Programs Grid -->
+
+   <!-- Programs Section -->
+    <section class="programs">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            
+            <div class="program-grid">
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://salesianmissions.org/wp-content/uploads/2021/06/SM_Nigeria_06-29-21-1300x975-1.jpg');"></div>
+                    <div class="program-content">
+                        <h3>Vocational Skills Training</h3>
+                        <p>We empower women through skills in tailoring, soap making, catering, and digital literacy, while also providing market linkages and mentorship opportunities.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://tse2.mm.bing.net/th/id/OIP.LVtkDNOfKTO-j7m6WJJ6-gHaD4?rs=1&pid=ImgDetMain&o=7&rm=3');"></div>
+                    <div class="program-content">
+                        <h3>Gender-Based Violence Response</h3>
+                        <p>We provide counseling and safe referrals, along with legal aid and survivor support services.
+                        </p>
+                    </div>
+                </div>
+
+                 <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://globalhealth.stanford.edu/wp-content/uploads/2024/03/IMG_7038-1024x768.jpeg');"></div>
+                    <div class="program-content">
+                        <h3>Community Awareness Campaigns</h3>
+                        <p>We promote dialogue sessions with community and religious leaders, alongside media and school-based outreach.
+                        </p>
+                    </div>
+                 </div>
+
+                  <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://africa.unwomen.org/sites/default/files/Field%20Office%20Africa/Images/News/2017/09/Nigeria-photo1-675.jpg?h=450&w=675');"></div>
+                    <div class="program-content">
+                        <h3>Capacity Building</h3>
+                        <p>We organize training for local women leaders and volunteers, along with workshops for men and boys on gender roles and positive masculinity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!--
+  <section class="programs">
+    <div class="container">
+      <h2 class="section-title">What We Do</h2>
+      <div class="program-grid">
+        -->
+        <!-- Education -->
+         <!--
+        <div class="program-card">
+          <img src="https://salesianmissions.org/wp-content/uploads/2021/06/SM_Nigeria_06-29-21-1300x975-1.jpg" alt="Vocational Skills training" style="width:100%; height: 50%; border-radius:20px; >
+          <div class="program-content">
+           <h3>&nbsp;&nbsp;<i class="fas fa-tools" style="color:var(--accent);"></i> Vocational Skills Training</h3>
+            <p style="padding:10px 10px 10px 10px;"> We empower women through skills in tailoring, soap making, catering, and digital literacy, while also providing market linkages and mentorship opportunities.
+</p>
+          </div>
+        </div>
+        <br>
+        <br>
+        -->
+        <!-- Healthcare -->
+         <!--
+        <div class="program-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.LVtkDNOfKTO-j7m6WJJ6-gHaD4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gender-Based Violence Response" style="width:100%; border-radius:8px; padding:20px 20px 20px 20px;>
+          <div class="program-content">
+            <h3>&nbsp;&nbsp;<i class="fa-solid fa-shield-heart" style="color:var(--accent);"></i>&nbsp;Gender-Based Violence Response</h3>
+            <p style="padding: 10px 10px 10px 10px;">We provide counseling and safe referrals, along with legal aid and survivor support services.
+            </p>
+          </div>
+        </div>
+        <br>
+        <br>
+        -->
+        <!-- Skills Training -->
+         <!--
+        <div class="program-card">
+          <img src="https://globalhealth.stanford.edu/wp-content/uploads/2024/03/IMG_7038-1024x768.jpeg" alt="Community Awareness Campaigns" style="width:100%; border-radius:8px;  padding:20px 20px 20px 20px;>
+          <div class="program-content">
+            <h3>&nbsp;&nbsp;<i class="fas fa-bullhorn" style="color:var(--accent);"></i> Community Awareness Campaigns</h3>
+            <p style="padding: 10px 10px 20px 20px;">We promote dialogue sessions with community and religious leaders, alongside media and school-based outreach.
+            </p>
+          </div>
+        </div>
+        <br>
+        <br>
+        -->
+        <!-- Advocacy -->
+         <!--
+        <div class="program-card">
+          <img src="https://africa.unwomen.org/sites/default/files/Field%20Office%20Africa/Images/News/2017/09/Nigeria-photo1-675.jpg?h=450&w=675" alt="Capacity Building" style="width:100%; border-radius:18px;  padding:20px 20px 20px 20px;>
+          <div class="program-content">
+            <h3>&nbsp;&nbsp;<i class="fas fa-hands-helping" style="color:var(--accent);"></i> Capacity Building</h3>
+            <p style="padding: 10px 10px 10px 10px;">We organize training for local women leaders and volunteers, along with workshops for men and boys on gender roles and positive masculinity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> 
+  -->
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <div class="container">
+      <h2>Be Part of the Change</h2>
+      <p>Our programs thrive with the support of people like you. Join hands with us to empower more women and children.</p>
+      <a href="donate.html" class="btn">Donate Now</a>
+      <a href="get involed.html" class="btn btn-outline">Volunteer</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- reuse your footer here -->
+           <div class="footer-column">
+                    <h3>Muryoyin Matan Arewa</h3>
+                    <p>Voices of Northern Women working to create sustainable change through education, healthcare, and economic empowerment.</p>
+                    <div class="social-links">
+                       <a href="#"><i class="fa-brands fa-facebook-f"></i> </a>
+                        <a href="https://www.instagram.com/muryoyinmatanarewa?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About</a></li>
+                        <li><a href="get involed.html">Get Involved</a></li>
+                        <li><a href="contact us.html">Contact Us</a></li>
+                        <li><a href="donate.html" class="donate-btn" style="color: white;">Donate</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li>Muryoyin Matan Arewa, Katsina, Nigeria</li>
+                        <li>+234 801 456 7890</li>
+                        <li>info@muryoyinmatanarewa.org</li>
+                    </ul>
+                </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Muryoyin Matan Arewa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
+
